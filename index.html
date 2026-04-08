@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Voynich Manuscript | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .reading-panel h1 i {
+            color: #2c7da0;
+            font-size: 1.6rem;
+        }
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header span {
+            font-weight: 700;
+            color: #1f5068;
+            font-size: 0.85rem;
+        }
+        .brand-header a {
+            color: #1f5068;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .tfng-item, .mc-item {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+        }
+        .tfng-question, .mc-question {
+            flex: 2;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #1e2f3c;
+        }
+        .tfng-select {
+            width: 160px;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .people-match-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+        }
+        .people-statement {
+            flex: 3;
+            font-size: 0.78rem;
+            background: #faf9fe;
+            padding: 8px 14px;
+            border-radius: 18px;
+            line-height: 1.45;
+            color: #1e2f3c;
+        }
+        .people-select {
+            width: 200px;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .summary-input {
+            display: inline-block;
+            width: 130px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 8px 0;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .radio-group input[type="radio"] {
+            accent-color: #2c9c6e;
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+        }
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-panel, .quiz-panel { width: 100%; height: auto; border-right: none; }
+            body { overflow: auto; height: auto; }
+            .dashboard { height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE -->
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <span>IELTS VĂN THẮNG - Academic Hub</span>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook"></i> facebook.com/nvtielts</a>
+        </div>
+        <h1><i class="fas fa-scroll"></i> The Voynich Manuscript<br><span style="font-size:0.85rem; font-style:italic; font-weight:normal;">Questions 27-40 • 20 minutes</span></h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 27-40</span>
+        </div>
+
+        <!-- PASSAGE TEXT (no highlights, no vocab table) -->
+        <p>The starkly modern Beinecke Library at Yale University is home to some of the most valuable books in the world: first folios of Shakespeare, Gutenberg Bibles and manuscripts from the early Middle Ages. Yet the library’s most controversial possession is an unprepossessing vellum manuscript about the size of a hardback book, containing 240-odd pages of drawings and text of unknown age and authorship. Catalogued as MS408, the manuscript would attract little attention were it not for the fact that the drawings hint at esoteric knowledge, while the text seems to be some sort of code – one that no-one has been able to break. It’s known to scholars as the Voynich manuscript, after the American book dealer Wilfrid Voynich, who bought the manuscript from a Jesuit college in Italy in 1912.</p>
+        <p>Over the years, the manuscript has attracted the attention of everyone from amateur dabblers to top codebreakers, all determined to succeed where countless others have failed. Academic research papers, books and websites are devoted to making sense of the contents of the manuscript, which are freely available to all. “Most other mysteries involve secondhand reports,” says Dr Gordon Rugg of Keele University, a leading Voynich expert. “But this is one that you can see for yourself.”</p>
+        <p>It is certainly strange: page after page of drawings of weird plants, astrological symbolism and human figures, accompanied by a script that looks like some form of shorthand. What does it say and what are the drawings about? Voynich himself believed that the manuscript was the work of the 13th century English monk Roger Bacon, famed for his knowledge of alchemy, philosophy and science. In 1921 Voynich’s view that Bacon was the writer appeared to win support from the work of William Newbold, Professor of Philosophy at the University of Pennsylvania, who claimed to have found the key to the cipher system used by Bacon. According to Newbold, the manuscript proved that Bacon had access to a microscope centuries before they were supposedly first invented. They claim that this mediaeval monk had observed living cells created a sensation. It soon became clear, however, that Newbold had fallen victim to wishful thinking. Other scholars showed that his ‘decoding’ methods produced a host of possible interpretations. The Voynich manuscript has continued to defy the efforts of world-class experts. In 1944, a team was assembled to tackle the mystery, led by William Friedman, the renowned American codebreaker. They began with the most basic code breaking task: analysing the relative frequencies of the characters making up the text, looking for signs of an underlying structure. Yet Friedman’s team soon found themselves in deep water. The precise size of the ‘alphabet’ of the Voynich manuscript was unclear: it’s possible to make out more than 70 distinct symbols among the 170,000-character text. Furthermore, Friedman discovered that some words and phrases appeared more often than expected in a standard language, casting doubt on claims that the manuscript concealed a real language, as encryption typically reduces word frequencies.</p>
+        <p>Friedman concluded that the most plausible resolution of this paradox was that “Voynichese” is some sort of specially created artificial language, whose words are devised from concepts, rather than linguistics. So, could the Voynich manuscript be the earliest known example of an artificial language? Friedman’s hypothesis commands respect because of the lifetime of cryptanalytical expertise he brought to bear,” says Rob Churchill, co-author of <em>The Voynich Manuscript</em>. “That still leaves a host of questions unanswered, however, such as the identity of the author and the meaning of the bizarre drawings. It does little to advance our understanding of the manuscript as a whole,” says Churchill. Even though Friedman was working more than 60 years ago, he suspected that major insights would come from the computer – the device that had already transformed codebreaking. In this he was right – it is now the key tool for uncovering clues about the manuscript’s language.</p>
+        <p>The insights so far have been perplexing. For example, in 2001 another leading Voynich scholar, Dr Gabriel Landini of Birmingham University in the UK, published the results of his study of the manuscript using a pattern-detecting method called spectral analysis. This revealed evidence that the manuscript contains genuine words, rather than random nonsense, consistent with the existence of some underlying natural language. Yet the following year, Voynich expert Ren Zandbergen of the European Space Agency in Darmstadt, Germany showed that the entropy of the text (a measure of the rate of transfer of information) was consistent with Friedman’s suspicions that an artificial language had been used.</p>
+        <p>Many are convinced that the Voynich manuscript isn’t a hoax. For how could a medieval hoaxer create so many telltale signs of a message from random nonsense? Yet even this has been challenged in new research by Rugg. Using a system, first published by the Italian mathematician Girolamo Cardano in 1550 (in which a specially constructed grille is used to pick out symbols from a table), Rugg found he could rapidly generate text with many of the basic traits of the Voynich manuscript. Publishing his results in 2004, Rugg stresses that he hadn’t set out to prove the manuscript a hoax. “I simply demonstrated that it’s feasible to hoax something this complex in a few months,” he says. Inevitably, others beg to differ. Some scholars, such as Zandbergen, still suspect the text has genuine meaning, though believe it may never be decipherable. Others, such as Churchill, have suggested that the sheer weirdness of the illustrations and text hint at an author who had lost touch with reality. What is clear is that the book-sized manuscript kept under lock and key at Yale University has lost none of its fascination. “Many derive great intellectual pleasure from solving puzzles,” says Rugg. “The Voynich manuscript is as challenging a puzzle as anyone could ask for.”</p>
+    </div>
+
+    <!-- RIGHT: QUIZ PANEL -->
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ==================== CORRECT ANSWERS ====================
+    const correctMap = {
+        q27: "TRUE", q28: "NOT GIVEN", q29: "TRUE", q30: "FALSE",
+        q31: "D", q32: "A", q33: "E", q34: "C",
+        q35: "microscope", q36: "concepts", q37: "computer", q38: "spectral analysis", q39: "table",
+        q40: "C"
+    };
+
+    let user = {
+        q27:"", q28:"", q29:"", q30:"",
+        q31:"", q32:"", q33:"", q34:"",
+        q35:"", q36:"", q37:"", q38:"", q39:"",
+        q40:""
+    };
+    let submitted = false;
+
+    // Render all quiz components
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // ----- TRUE / FALSE / NOT GIVEN (27-30) -----
+        let tfngHtml = `<div class="quiz-card">
+            <div class="section-title">📌 Questions 27–30</div>
+            <div class="instruction">Do the following statements agree with the information? Select TRUE, FALSE or NOT GIVEN.</div>`;
+        const tfngQuestions = [
+            {num:27, text:"It is uncertain when the Voynich manuscript was written."},
+            {num:28, text:"Wilfrid Voynich donated the manuscript to the Beinecke Library."},
+            {num:29, text:"Interest in the Voynich manuscript extends beyond that of academics and professional codebreakers."},
+            {num:30, text:"The text of the Voynich manuscript contains just under 70 symbols."}
+        ];
+        tfngQuestions.forEach(q => {
+            const selected = user[`q${q.num}`] || "";
+            tfngHtml += `<div class="tfng-item">
+                <div class="tfng-question"><strong>${q.num}.</strong> ${q.text}</div>
+                <select class="tfng-select" data-q="${q.num}" ${submitted ? 'disabled' : ''}>
+                    <option value="">— Select —</option>
+                    <option value="TRUE" ${selected==="TRUE" ? "selected" : ""}>TRUE</option>
+                    <option value="FALSE" ${selected==="FALSE" ? "selected" : ""}>FALSE</option>
+                    <option value="NOT GIVEN" ${selected==="NOT GIVEN" ? "selected" : ""}>NOT GIVEN</option>
+                </select>
+            </div><div id="exp-${q.num}" class="explanation-box"></div>`;
+        });
+        tfngHtml += `</div>`;
+
+        // ----- Matching statements to people (31-34) -----
+        let matchingHtml = `<div class="quiz-card">
+            <div class="section-title">👥 Questions 31–34</div>
+            <div class="instruction">Match each statement with the correct person A-H. Write the correct letter.</div>
+            <div class="instruction"><strong>A</strong> Gordon Rugg &nbsp;| <strong>B</strong> Roger Bacon &nbsp;| <strong>C</strong> William Newbold &nbsp;| <strong>D</strong> William Friedman<br>
+            <strong>E</strong> Rob Churchill &nbsp;| <strong>F</strong> Gabriel Landini &nbsp;| <strong>G</strong> Ren Zandbergen &nbsp;| <strong>H</strong> Girolamo Cardano</div>`;
+        const statements = [
+            {num:31, text:"The number of times that some words occur make it unlikely that the manuscript is based on an authentic language."},
+            {num:32, text:"Unlike some other similar objects of fascination, people can gain direct access to the Voynich manuscript."},
+            {num:33, text:"The person who wrote the manuscript may not have been entirely sane."},
+            {num:34, text:"It is likely that the author of the manuscript is the same person as suggested by Wilfrid Voynich."}
+        ];
+        statements.forEach(st => {
+            const selected = user[`q${st.num}`] || "";
+            matchingHtml += `<div class="people-match-item">
+                <div class="people-statement"><strong>${st.num}.</strong> ${st.text}</div>
+                <select class="people-select" data-q="${st.num}" ${submitted ? 'disabled' : ''}>
+                    <option value="">— Select letter —</option>
+                    <option value="A" ${selected==="A" ? "selected" : ""}>A. Gordon Rugg</option>
+                    <option value="B" ${selected==="B" ? "selected" : ""}>B. Roger Bacon</option>
+                    <option value="C" ${selected==="C" ? "selected" : ""}>C. William Newbold</option>
+                    <option value="D" ${selected==="D" ? "selected" : ""}>D. William Friedman</option>
+                    <option value="E" ${selected==="E" ? "selected" : ""}>E. Rob Churchill</option>
+                    <option value="F" ${selected==="F" ? "selected" : ""}>F. Gabriel Landini</option>
+                    <option value="G" ${selected==="G" ? "selected" : ""}>G. Ren Zandbergen</option>
+                    <option value="H" ${selected==="H" ? "selected" : ""}>H. Girolamo Cardano</option>
+                </select>
+            </div><div id="exp-${st.num}" class="explanation-box"></div>`;
+        });
+        matchingHtml += `</div>`;
+
+        // ----- Gap-fill (35-39) NO MORE THAN TWO WORDS -----
+        let gapHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 35–39</div>
+            <div class="instruction">Complete the summary using <strong>NO MORE THAN TWO WORDS</strong> from the passage.</div>
+            <div style="font-size:0.75rem; line-height:1.7; margin-bottom: 8px;">
+                William Newbold believed that the author of the Voynich manuscript had been able to look at cells through a 
+                <span class="summary-input"><input type="text" id="inp-35" placeholder="35" ${submitted ? 'disabled' : ''} value="${user.q35}"></span>.
+                Other researchers later demonstrated flaws. William Friedman concluded that the manuscript was written in an artificial language based on 
+                <span class="summary-input"><input type="text" id="inp-36" placeholder="36" ${submitted ? 'disabled' : ''} value="${user.q36}"></span>.
+                He couldn’t find the meaning but believed the 
+                <span class="summary-input"><input type="text" id="inp-37" placeholder="37" ${submitted ? 'disabled' : ''} value="${user.q37}"></span> would continue to bring advances in code breaking.
+                Dr Gabriel Landini used a system known as 
+                <span class="summary-input"><input type="text" id="inp-38" placeholder="38" ${submitted ? 'disabled' : ''} value="${user.q38}"></span> in his research, claiming genuine words.
+                Dr Gordon Rugg’s system involved a grille to quickly select symbols from a 
+                <span class="summary-input"><input type="text" id="inp-39" placeholder="39" ${submitted ? 'disabled' : ''} value="${user.q39}"></span>.
+            </div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+
+        // ----- Multiple choice Question 40 with radio buttons -----
+        let mcHtml = `<div class="quiz-card">
+            <div class="section-title">🎯 Question 40</div>
+            <div class="instruction">Choose the correct letter, A, B, C or D.</div>
+            <div class="mc-item">
+                <div class="mc-question"><strong>40.</strong> The writer’s main aim in this passage is to</div>
+                <div class="radio-group" id="q40-radios" ${submitted ? 'disabled' : ''}>
+                    <label><input type="radio" name="q40" value="A" ${user.q40==="A" ? "checked" : ""} ${submitted ? 'disabled' : ''}> A. explain the meaning of the manuscript.</label>
+                    <label><input type="radio" name="q40" value="B" ${user.q40==="B" ? "checked" : ""} ${submitted ? 'disabled' : ''}> B. determine the true identity of the manuscript’s author.</label>
+                    <label><input type="radio" name="q40" value="C" ${user.q40==="C" ? "checked" : ""} ${submitted ? 'disabled' : ''}> C. describe the numerous attempts to decode the manuscript.</label>
+                    <label><input type="radio" name="q40" value="D" ${user.q40==="D" ? "checked" : ""} ${submitted ? 'disabled' : ''}> D. identify which research into the manuscript has had the most media coverage.</label>
+                </div>
+            </div>
+            <div id="exp-40" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = tfngHtml + matchingHtml + gapHtml + mcHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        
+        if (!submitted) bindEvents();
+        else evaluateQuiz();
+    }
+
+    function bindEvents() {
+        // TFNG selects
+        document.querySelectorAll('.tfng-select').forEach(sel => {
+            sel.addEventListener('change', (e) => {
+                const q = e.target.getAttribute('data-q');
+                user[`q${q}`] = e.target.value;
+            });
+        });
+        // People matching selects
+        document.querySelectorAll('.people-select').forEach(sel => {
+            sel.addEventListener('change', (e) => {
+                const q = e.target.getAttribute('data-q');
+                user[`q${q}`] = e.target.value;
+            });
+        });
+        // Gap fill inputs
+        for (let i=35; i<=39; i++) {
+            const inp = document.getElementById(`inp-${i}`);
+            if(inp) inp.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+        }
+        // Q40 radio buttons
+        const radios = document.querySelectorAll('input[name="q40"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.checked) user.q40 = e.target.value;
+            });
+        });
+        // Submit button
+        const submitBtn = document.getElementById('submitBtn');
+        if(submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+    }
+
+    function getDetailedExplanation(qNum) {
+        const explanations = {
+            27: "Paragraph 1: 'containing ... text of unknown age and authorship' → It is uncertain when it was written. → TRUE",
+            28: "The passage states Voynich bought the manuscript in 1912, but never mentions donation to Beinecke Library. → NOT GIVEN",
+            29: "Paragraph 2: 'attracted the attention of everyone from amateur dabblers to top codebreakers' → Interest extends beyond academics. → TRUE",
+            30: "Paragraph 3: 'it’s possible to make out more than 70 distinct symbols' → More than 70, not 'just under 70'. → FALSE",
+            31: "William Friedman (D) discovered that some words appear more often than expected, casting doubt on a real language.",
+            32: "Gordon Rugg (A) said: 'Most other mysteries involve secondhand reports, but this is one that you can see for yourself.'",
+            33: "Rob Churchill (E) suggested that 'the sheer weirdness ... hint at an author who had lost touch with reality.'",
+            34: "William Newbold (C) supported Voynich's belief that Roger Bacon was the author.",
+            35: "Paragraph 3: 'Bacon had access to a microscope' → microscope",
+            36: "Paragraph 4: 'words are devised from concepts' → concepts",
+            37: "Paragraph 4: 'suspected that major insights would come from the computer' → computer",
+            38: "Paragraph 5: 'using a pattern-detecting method called spectral analysis' → spectral analysis",
+            39: "Paragraph 6: 'pick out symbols from a table' → table",
+            40: "The passage primarily describes multiple research attempts (Newbold, Friedman, Landini, Rugg, etc.) without explaining the manuscript's meaning or identifying the author. → C (describe the numerous attempts to decode the manuscript)."
+        };
+        return explanations[qNum] || "Refer to passage.";
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let total = 0;
+
+        // Evaluate TFNG 27-30
+        for (let i=27; i<=30; i++) {
+            const userAns = user[`q${i}`] || "";
+            const correct = correctMap[`q${i}`];
+            const ok = (userAns === correct);
+            if (ok) total++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userAns || '—'} | Correct: ${correct}<br><br>📖 ${getDetailedExplanation(i)}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        // Evaluate matching 31-34
+        for (let i=31; i<=34; i++) {
+            const userAns = user[`q${i}`] || "";
+            const correct = correctMap[`q${i}`];
+            const ok = (userAns === correct);
+            if (ok) total++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${userAns || '—'} | Correct: ${correct}<br><br>📖 ${getDetailedExplanation(i)}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        // Evaluate gap-fill 35-39
+        let summaryCorrect = 0;
+        let summaryHtml = "";
+        for (let i=35; i<=39; i++) {
+            const userAns = (user[`q${i}`] || "").trim().toLowerCase();
+            const correct = correctMap[`q${i}`].toLowerCase();
+            const ok = (userAns === correct);
+            if (ok) summaryCorrect++;
+            summaryHtml += `<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${ok ? '✓' : '✗'} (Correct: ${correctMap[`q${i}`]})</p>`;
+            if (i===35) summaryHtml += `<div class="word-detail">🔬 'microscope' (Paragraph 3: Bacon had access to a microscope)</div>`;
+            if (i===36) summaryHtml += `<div class="word-detail">📖 'concepts' (Paragraph 4: words devised from concepts)</div>`;
+            if (i===37) summaryHtml += `<div class="word-detail">💻 'computer' (Paragraph 4: insights from the computer)</div>`;
+            if (i===38) summaryHtml += `<div class="word-detail">📊 'spectral analysis' (Paragraph 5: method called spectral analysis)</div>`;
+            if (i===39) summaryHtml += `<div class="word-detail">📋 'table' (Paragraph 6: pick out symbols from a table)</div>`;
+        }
+        total += summaryCorrect;
+        const sumExp = document.getElementById('exp-summary');
+        if (sumExp) {
+            sumExp.innerHTML = `<strong>📋 Summary results (35-39)</strong>${summaryHtml}`;
+            sumExp.classList.add('show');
+        }
+
+        // Evaluate Q40
+        const user40 = user.q40 || "";
+        const correct40 = correctMap.q40;
+        const ok40 = (user40 === correct40);
+        if (ok40) total++;
+        const exp40 = document.getElementById('exp-40');
+        if (exp40) {
+            exp40.innerHTML = `<strong>${ok40 ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${user40 ? user40 + '. ' + (user40==='A'?'explain meaning':user40==='B'?'determine author':user40==='C'?'describe attempts':user40==='D'?'media coverage':'') : '—'} | Correct: C. describe the numerous attempts to decode the manuscript.<br><br>📖 ${getDetailedExplanation(40)}`;
+            exp40.classList.add('show');
+        }
+
+        document.getElementById('scoreDisplay').innerText = `${total} / 14`;
+        // Disable all interactive elements except reset button
+        document.querySelectorAll('select, input, button, .radio-group input').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+
+    function resetAll() {
+        user = {
+            q27:"", q28:"", q29:"", q30:"",
+            q31:"", q32:"", q33:"", q34:"",
+            q35:"", q36:"", q37:"", q38:"", q39:"",
+            q40:""
+        };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 14";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
